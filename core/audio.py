@@ -202,19 +202,14 @@ def set_game_volume(game_pids, level, game_folder=None, game_name=None, is_game_
             sessions = AudioUtilities.GetAllSessions()
             new_set_count = 0
 
-            # Log all sessions on first attempt for debugging
+            # Count sessions on first attempt for debugging (no names: they can hold song titles)
             if attempt == 0:
-                log(f"All audio sessions found:", "AUDIO")
                 pid_counts = {}  # Track how many sessions each PID has
                 for s in sessions:
                     if s.ProcessId == 0:
                         continue
                     pid_counts[s.ProcessId] = pid_counts.get(s.ProcessId, 0) + 1
-                    try:
-                        pname = s.Process.name() if s.Process else "?"
-                    except:
-                        pname = "?"
-                    log(f"  - PID {s.ProcessId}: {pname} (DisplayName: {s.DisplayName})", "AUDIO")
+                log(f"Audio sessions found: {len(pid_counts)} process(es)", "AUDIO")
                 # Warn about processes with multiple audio sessions
                 multi_session_pids = [pid for pid, count in pid_counts.items() if count > 1]
                 if multi_session_pids:

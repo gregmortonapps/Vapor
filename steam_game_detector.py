@@ -858,7 +858,7 @@ def _minimize_new_windows(pre_launch_windows, app_names, max_wait=30):
                     # Don't minimize Vapor's own windows (e.g., session details popup)
                     if window_pid == vapor_pid:
                         if hwnd not in skipped_vapor:
-                            log(f"[{elapsed}s] Skipping Vapor window: '{title}' class='{class_name}' (hwnd={hwnd}, PID={window_pid})", "RELAUNCH")
+                            log(f"[{elapsed}s] Skipping Vapor window: class='{class_name}' (hwnd={hwnd}, PID={window_pid})", "RELAUNCH")
                             skipped_vapor.add(hwnd)
                         pre_launch_windows.add(hwnd)
                         continue
@@ -868,24 +868,24 @@ def _minimize_new_windows(pre_launch_windows, app_names, max_wait=30):
                         pre_launch_windows.add(hwnd)
                         continue
 
-                    log(f"[{elapsed}s] Minimizing window: '{title}' class='{class_name}' (hwnd={hwnd}, PID={window_pid})", "RELAUNCH")
+                    log(f"[{elapsed}s] Minimizing window: class='{class_name}' (hwnd={hwnd}, PID={window_pid})", "RELAUNCH")
 
                     # Try multiple minimization approaches for robustness
                     # Method 1: ShowWindow with SW_MINIMIZE
                     try:
                         win32gui.ShowWindow(hwnd, win32con.SW_MINIMIZE)
                     except Exception as e1:
-                        log(f"ShowWindow failed for '{title}': {e1}", "RELAUNCH")
+                        log(f"ShowWindow failed for PID {window_pid}: {e1}", "RELAUNCH")
                         # Method 2: PostMessage WM_SYSCOMMAND SC_MINIMIZE
                         try:
                             WM_SYSCOMMAND = 0x0112
                             SC_MINIMIZE = 0xF020
                             win32gui.PostMessage(hwnd, WM_SYSCOMMAND, SC_MINIMIZE, 0)
                         except Exception as e2:
-                            log(f"PostMessage also failed for '{title}': {e2}", "RELAUNCH")
+                            log(f"PostMessage also failed for PID {window_pid}: {e2}", "RELAUNCH")
 
                     minimized.add(hwnd)
-                    log(f"Minimized new window: '{title}' (PID: {window_pid})", "RELAUNCH")
+                    log(f"Minimized new window (PID: {window_pid})", "RELAUNCH")
                 except Exception as e:
                     log(f"[{elapsed}s] Error processing window hwnd={hwnd}: {e}", "RELAUNCH")
         except Exception as e:

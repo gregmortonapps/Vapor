@@ -1,11 +1,8 @@
-## What's New in v1.0.0
+## What's New in v1.0.1
 
-### Improvements
+### Privacy
 
-* Reduced unnecessary telemetry writes for better backend efficiency
-* Renamed "Vapor Supporters" to "Vapor (MortonApps) Supporters" on the About tab
-
-### Bug Fixes
-
-* Added wallpaper32.exe to Wallpaper Engine process list so both 32-bit and 64-bit versions are properly closed during gaming
-
+* Bug reports now show you the exact text before anything is posted, and you can edit it
+* Logs are left out of bug reports unless you add them
+* The usage statistics switch is now easy to find in Preferences
+* Vapor's log no longer records window titles or a list of the apps playing sound

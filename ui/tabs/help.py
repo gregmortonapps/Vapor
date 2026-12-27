@@ -12,9 +12,10 @@ import customtkinter as ctk
 import psutil
 import requests
 
-from utils import log as debug_log, appdata_dir, SETTINGS_FILE
+from utils import base_dir, log as debug_log, appdata_dir, SETTINGS_FILE
+from utils.bug_report import build_body, read_recent_logs, redact_paths, show_preview
 from platform_utils import is_admin, is_pawnio_installed
-from ui.dialogs import show_vapor_dialog
+from ui.dialogs import set_dark_title_bar, show_vapor_dialog
 from ui.restart import restart_vapor
 import ui.state as state
 
@@ -263,7 +264,8 @@ If issues persist, submit a bug report below with logs attached."""
     bug_report_title.pack(pady=(10, 5), anchor='center')
 
     bug_report_hint = ctk.CTkLabel(master=help_scroll_frame,
-                                   text="Found a bug? Let us know! Your report will be submitted to GitHub Issues.",
+                                   text="Found a bug? Let us know! Reports are posted publicly on GitHub.\n"
+                                        "You see the exact text first, and nothing is sent until you post it.",
                                    font=("Calibri", 13), text_color="gray60")
     bug_report_hint.pack(pady=(0, 10), anchor='center')
 
@@ -288,18 +290,19 @@ If issues persist, submit a bug report below with logs attached."""
 
     include_system_info_var = ctk.BooleanVar(value=True)
     system_info_checkbox = ctk.CTkCheckBox(master=checkbox_frame,
-                                            text="Include system information (OS, Vapor version, Python version)",
+                                            text="Include system information (Windows, Vapor and Python versions,\n"
+                                                 "admin and driver status, processor, graphics card, memory)",
                                             variable=include_system_info_var, font=("Calibri", 13))
     system_info_checkbox.pack(pady=(0, 8), anchor='w')
 
-    include_logs_var = ctk.BooleanVar(value=True)
+    include_logs_var = ctk.BooleanVar(value=False)
     logs_checkbox = ctk.CTkCheckBox(master=checkbox_frame, text="Include recent logs (last 250 lines)",
                                      variable=include_logs_var, font=("Calibri", 13))
     logs_checkbox.pack(pady=(0, 3), anchor='w')
 
     logs_disclaimer = ctk.CTkLabel(master=help_scroll_frame,
-                                   text="Your Windows username is redacted from logs, but other folder names\n"
-                                        "in paths where Vapor is running may be visible in the public report.",
+                                   text="Logs help find the cause. They can show the games you played, the apps\n"
+                                        "Vapor closed and folder names. Your Windows and PC names are removed.",
                                    font=("Calibri", 12), text_color="gray50")
     logs_disclaimer.pack(pady=(0, 10), anchor='center')
 
@@ -346,24 +349,10 @@ If issues persist, submit a bug report below with logs attached."""
             pass
         return '\n'.join(info_lines)
 
-    def sanitize_logs(log_content):
-        """Redact Windows usernames from log content."""
-        import re
-        pattern = r'(C:[/\\][Uu]sers[/\\])([^/\\]+)([/\\])'
-        sanitized = re.sub(pattern, r'\1[REDACTED]\3', log_content)
-        return sanitized
-
-    def get_recent_logs(num_lines=250):
-        """Read the last N lines from the Vapor log file."""
-        log_file = os.path.join(appdata_dir, 'vapor_logs.log')
-        if not os.path.exists(log_file):
-            return None
+    def get_recent_logs():
+        """Read the end of the Vapor log file, with names removed."""
         try:
-            with open(log_file, 'r', encoding='utf-8', errors='replace') as f:
-                lines = f.readlines()
-            recent_lines = lines[-num_lines:] if len(lines) > num_lines else lines
-            log_content = ''.join(recent_lines).strip()
-            return sanitize_logs(log_content)
+            return read_recent_logs(os.path.join(appdata_dir, 'vapor_logs.log'))
         except Exception as e:
             debug_log(f"Failed to read logs for bug report: {e}", "BugReport")
             return None
@@ -396,28 +385,19 @@ If issues persist, submit a bug report below with logs attached."""
             schedule_re_enable()
             return
 
-        body_parts = ["## Description", description]
+        title = redact_paths(title)
 
-        if include_system_info_var.get():
-            body_parts.append("\n## System Information")
-            body_parts.append(get_system_info())
-
-        if include_logs_var.get():
-            recent_logs = get_recent_logs(250)
-            if recent_logs:
-                body_parts.append("\n## Recent Logs")
-                body_parts.append("<details>")
-                body_parts.append("<summary>Click to expand logs (last 250 lines)</summary>")
-                body_parts.append("")
-                body_parts.append("```")
-                body_parts.append(recent_logs)
-                body_parts.append("```")
-                body_parts.append("</details>")
-
-        body_parts.append("\n---")
-        body_parts.append("*Submitted via Vapor Settings UI*")
-
-        issue_body = '\n'.join(body_parts)
+        issue_body = show_preview(
+            state.root, "Vapor", title,
+            build_body("Vapor Settings UI", description,
+                       get_system_info() if include_system_info_var.get() else None,
+                       get_recent_logs() if include_logs_var.get() else None),
+            icon_path=os.path.join(base_dir, 'Images', 'exe_icon.ico'),
+            on_shown=set_dark_title_bar)
+        if issue_body is None:
+            bug_status_label.configure(text="Nothing was posted.", text_color="gray60")
+            re_enable_button()
+            return
 
         bug_status_label.configure(text="Submitting...", text_color="gray60")
         state.root.update()
@@ -430,7 +410,7 @@ If issues persist, submit a bug report below with logs attached."""
                 "X-Vapor-Auth": "ombxslvdyyqvlkiiogwmjlkpocwqufaa",
                 "Content-Type": "application/json"
             }
-            payload = {"title": f"[Bug Report] {title}", "body": issue_body}
+            payload = {"title": f"[Bug Report] {title}", "body": issue_body, "previewed": True}
             response = requests.post(proxy_url, headers=headers, json=payload, timeout=15)
 
             if response.status_code == 201:
@@ -457,7 +437,7 @@ If issues persist, submit a bug report below with logs attached."""
 
         schedule_re_enable()
 
-    submit_bug_button = ctk.CTkButton(master=help_scroll_frame, text="Submit Bug Report", command=submit_bug_report,
+    submit_bug_button = ctk.CTkButton(master=help_scroll_frame, text="Preview Report", command=submit_bug_report,
                                       corner_radius=10, fg_color="#2563eb", hover_color="#1d4ed8",
                                       text_color="white", width=180, font=("Calibri", 14))
     submit_bug_button.pack(pady=(5, 20), anchor='center')

@@ -14,7 +14,7 @@ import os
 
 GITHUB_OWNER = "Master00Sniper"
 GITHUB_REPO = "Vapor"
-CURRENT_VERSION = "1.0.0"  # Single source of truth for app version
+CURRENT_VERSION = "1.0.1"  # Single source of truth for app version
 
 # Cloudflare Worker proxy (handles GitHub API authentication)
 PROXY_BASE_URL = "https://vapor-proxy.mortonapps.com"
@@ -105,7 +105,7 @@ def compare_versions(version1, version2):
 
 
 # =============================================================================
-# Telemetry (Anonymous Usage Analytics)
+# Telemetry (Usage Statistics)
 # =============================================================================
 
 # File to store unique installation ID
@@ -149,7 +149,7 @@ def send_telemetry(event="app_start"):
     - event: Type of event (app_start, app_close, etc.)
     - version: App version
     - os: Operating system info
-    - install_id: Anonymous unique installation identifier
+    - install_id: Random ID made for this installation
 
     No personal information is collected.
     Telemetry can be disabled in Settings > Preferences.

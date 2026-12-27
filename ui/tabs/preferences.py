@@ -39,12 +39,9 @@ def _shake_window(callback=None):
 
 
 def _reveal_hidden_toggles():
-    """Reveal the debug toggle and telemetry opt-out after shake animation."""
+    """Reveal the debug toggle after shake animation."""
     state._easter_egg_revealed[0] = True
     state.debug_mode_switch.pack(pady=5, anchor='w', after=state.startup_switch)
-    state.telemetry_frame.pack(pady=5, anchor='w')
-    state.telemetry_switch.pack(side="left")
-    state.telemetry_hint.pack(pady=(0, 5), anchor='w', padx=(48, 0))
 
 
 def _check_konami(event):
@@ -150,9 +147,9 @@ def build_preferences_tab(parent_frame):
     state.root.bind('<Left>', _check_konami)
     state.root.bind('<Right>', _check_konami)
 
-    # Telemetry toggle with description (hidden by default)
+    # Usage statistics switch
     state.telemetry_frame = ctk.CTkFrame(master=general_frame, fg_color="transparent")
-    # telemetry_frame.pack(pady=5, anchor='w')  # Don't pack initially
+    state.telemetry_frame.pack(pady=5, anchor='w')
 
     state.enable_telemetry_var = tk.BooleanVar(value=state.enable_telemetry)
 
@@ -161,15 +158,14 @@ def build_preferences_tab(parent_frame):
         if not state.enable_telemetry_var.get():
             # User is trying to turn off telemetry - show confirmation
             response = show_vapor_dialog(
-                title="Disable Usage Statistics?",
-                message="Anonymous usage statistics help the developer understand\n"
-                        "how many people are using Vapor.\n\n"
-                        "No personal data is ever collected - only:\n"
-                        "• App start and heartbeat events\n"
-                        "• Vapor version number\n"
-                        "• Operating system type\n"
-                        "• A random installation ID\n\n"
-                        "Are you sure you want to disable this?",
+                title="Turn Off Usage Statistics?",
+                message="They show the developer how many people use Vapor.\n"
+                        "Vapor sends only:\n\n"
+                        "• That Vapor started or is still running\n"
+                        "• The Vapor version\n"
+                        "• The type of operating system\n"
+                        "• A random ID made for this installation\n\n"
+                        "Your choice takes effect when you save.",
                 dialog_type="info",
                 buttons=[
                     {"text": "Leave It On", "value": False, "color": "green"},
@@ -184,15 +180,15 @@ def build_preferences_tab(parent_frame):
                 return  # No change was made
         state.mark_dirty()
 
-    state.telemetry_switch = ctk.CTkSwitch(master=state.telemetry_frame, text="Send Anonymous Usage Statistics",
+    state.telemetry_switch = ctk.CTkSwitch(master=state.telemetry_frame, text="Send Usage Statistics",
                                            variable=state.enable_telemetry_var, font=("Calibri", 14),
                                            command=on_telemetry_toggle)
-    # Telemetry switch is hidden by default - revealed by Konami code easter egg
+    state.telemetry_switch.pack(side="left")
 
     state.telemetry_hint = ctk.CTkLabel(master=general_frame,
-                                        text="No personal data is collected. Only used to see how many people use Vapor.",
+                                        text="Vapor's version, the type of operating system and a random ID. Shows how many people use Vapor.",
                                         font=("Calibri", 11), text_color="gray50")
-    # telemetry_hint.pack hidden by default
+    state.telemetry_hint.pack(pady=(0, 5), anchor='w', padx=(48, 0))
 
     # =========================================================================
     # Audio Settings Section
