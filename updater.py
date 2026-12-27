@@ -142,7 +142,7 @@ def _get_os_info():
 
 def send_telemetry(event="app_start"):
     """
-    Send anonymous usage telemetry to the proxy.
+    Send usage statistics to the proxy, unless turned off.
     This helps track how many people are using Vapor.
 
     Data sent:
@@ -151,7 +151,6 @@ def send_telemetry(event="app_start"):
     - os: Operating system info
     - install_id: Random ID made for this installation
 
-    No personal information is collected.
     Telemetry can be disabled in Settings > Preferences.
     """
     import threading
@@ -163,7 +162,7 @@ def send_telemetry(event="app_start"):
             log("Telemetry disabled by user setting", "TELEMETRY")
             return
     except Exception:
-        pass  # If settings can't be read, proceed with telemetry (default enabled)
+        return  # If settings can't be read, send nothing
 
     def _send():
         try:

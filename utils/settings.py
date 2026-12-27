@@ -97,9 +97,10 @@ def load_settings():
             settings.update(saved_settings)
             log("Settings loaded successfully", "SETTINGS")
             return settings
-        except (json.JSONDecodeError, IOError) as e:
+        except (ValueError, OSError) as e:
             log(f"Error loading settings: {e}, using defaults", "SETTINGS")
-            return DEFAULT_SETTINGS.copy()
+            # The person may have turned statistics off, so a damaged file means off
+            return {**DEFAULT_SETTINGS, 'enable_telemetry': False}
     else:
         log("Settings file not found, using defaults", "SETTINGS")
         return DEFAULT_SETTINGS.copy()
@@ -113,6 +114,7 @@ def save_settings(settings):
         settings: Dictionary containing all settings
     """
     try:
+        # Written in place: the file watcher (SettingsFileHandler) only sees edits, not swaps
         with open(SETTINGS_FILE, 'w') as f:
             json.dump(settings, f, indent=2)
         log(f"Settings saved to {SETTINGS_FILE}", "SETTINGS")
