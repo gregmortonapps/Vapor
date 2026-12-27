@@ -509,6 +509,8 @@ from utils import (
     GAME_STARTED_SIGNAL_FILE
 )
 
+from utils.bug_report import drop_old_log
+
 # Import platform utilities (admin checks, PawnIO driver)
 from platform_utils import (
     is_admin, is_pawnio_installed, run_pawnio_installer,
@@ -1511,6 +1513,8 @@ if __name__ == '__main__':
             stop_event = threading.Event()
             _stop_event = stop_event  # Make accessible to signal handler (module-level var)
 
+            drop_old_log(DEBUG_LOG_FILE)
+
             # Log startup details for debugging
             log(f"=== Vapor Startup ===", "INIT")
             log(f"PID: {os.getpid()}", "INIT")
@@ -1539,7 +1543,7 @@ if __name__ == '__main__':
                 log(f"WMI unavailable: {_wmi_import_error}", "TEMP")
             log(f"Admin privileges: {is_admin()}", "INIT")
 
-            # Send anonymous telemetry (startup ping)
+            # Send usage statistics (startup ping), unless turned off
             send_telemetry("app_start")
 
             # Check Windows notification settings and warn if disabled
