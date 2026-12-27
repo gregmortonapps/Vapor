@@ -244,7 +244,7 @@ def set_game_volume(game_pids, level, game_folder=None, game_name=None, is_game_
                     display_lower = session.DisplayName.lower()
                     if game_name_lower in display_lower or display_lower in game_name_lower:
                         is_match = True
-                        log(f"Matched session by display name: {session.DisplayName} (PID {session.ProcessId})", "AUDIO")
+                        log(f"Matched session by display name (PID {session.ProcessId})", "AUDIO")
 
                 if is_match:
                     # Use ProcessId for tracking to ensure uniqueness

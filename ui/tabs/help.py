@@ -13,7 +13,7 @@ import psutil
 import requests
 
 from utils import base_dir, log as debug_log, appdata_dir, SETTINGS_FILE
-from utils.bug_report import build_body, read_recent_logs, redact_paths, show_preview
+from utils.bug_report import TITLE_PREFIX, build_body, read_recent_logs, redact_paths, show_preview
 from platform_utils import is_admin, is_pawnio_installed
 from ui.dialogs import set_dark_title_bar, show_vapor_dialog
 from ui.restart import restart_vapor
@@ -302,7 +302,8 @@ If issues persist, submit a bug report below with logs attached."""
 
     logs_disclaimer = ctk.CTkLabel(master=help_scroll_frame,
                                    text="Logs help find the cause. They can show the games you played, the apps\n"
-                                        "Vapor closed and folder names. Your Windows and PC names are removed.",
+                                        "Vapor closed and folder names. Your Windows and PC names are taken\n"
+                                        "out where Vapor finds them.",
                                    font=("Calibri", 12), text_color="gray50")
     logs_disclaimer.pack(pady=(0, 10), anchor='center')
 
@@ -387,17 +388,21 @@ If issues persist, submit a bug report below with logs attached."""
 
         title = redact_paths(title)
 
-        issue_body = show_preview(
+        report = show_preview(
             state.root, "Vapor", title,
             build_body("Vapor Settings UI", description,
                        get_system_info() if include_system_info_var.get() else None,
                        get_recent_logs() if include_logs_var.get() else None),
             icon_path=os.path.join(base_dir, 'Images', 'exe_icon.ico'),
             on_shown=set_dark_title_bar)
-        if issue_body is None:
-            bug_status_label.configure(text="Nothing was posted.", text_color="gray60")
-            re_enable_button()
+        if report is None:
+            try:
+                bug_status_label.configure(text="Nothing was posted.", text_color="gray60")
+                re_enable_button()
+            except tk.TclError:
+                pass  # the settings window closed too (a game started)
             return
+        title, issue_body = report
 
         bug_status_label.configure(text="Submitting...", text_color="gray60")
         state.root.update()
@@ -410,7 +415,7 @@ If issues persist, submit a bug report below with logs attached."""
                 "X-Vapor-Auth": "ombxslvdyyqvlkiiogwmjlkpocwqufaa",
                 "Content-Type": "application/json"
             }
-            payload = {"title": f"[Bug Report] {title}", "body": issue_body, "previewed": True}
+            payload = {"title": TITLE_PREFIX + title, "body": issue_body, "previewed": True}
             response = requests.post(proxy_url, headers=headers, json=payload, timeout=15)
 
             if response.status_code == 201:

@@ -163,7 +163,7 @@ def build_preferences_tab(parent_frame):
                         "Vapor sends only:\n\n"
                         "• That Vapor started or is still running\n"
                         "• The Vapor version\n"
-                        "• The type of operating system\n"
+                        "• Your Windows version, such as Windows 11\n"
                         "• A random ID made for this installation\n\n"
                         "Your choice takes effect when you save.",
                 dialog_type="info",
@@ -186,7 +186,7 @@ def build_preferences_tab(parent_frame):
     state.telemetry_switch.pack(side="left")
 
     state.telemetry_hint = ctk.CTkLabel(master=general_frame,
-                                        text="Vapor's version, the type of operating system and a random ID. Shows how many people use Vapor.",
+                                        text="Vapor's version, your Windows version and a random ID. Shows how many people use Vapor.",
                                         font=("Calibri", 11), text_color="gray50")
     state.telemetry_hint.pack(pady=(0, 5), anchor='w', padx=(48, 0))
 
