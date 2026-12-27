@@ -98,10 +98,9 @@
     }
     </script>
 
-    <link rel="icon" type="image/png" href="images/tray_icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/images/favicon-64.png">
+    <link rel="preload" href="/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts.css">
     <style>
         .sr-only {
             position: absolute;
@@ -217,7 +216,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('images/vapor_background.png') center center no-repeat;
+            background: url('images/vapor-background.webp') center center no-repeat;
             background-size: cover;
             opacity: 0.15;
             pointer-events: none;
@@ -231,6 +230,7 @@
         .hero-logo {
             width: 480px;
             max-width: 85vw;
+            height: auto;
             margin-bottom: 0;
             filter: drop-shadow(0 0 40px var(--accent-glow));
         }
@@ -412,6 +412,12 @@
             cursor: pointer;
         }
 
+        .screenshot-card:focus-visible,
+        .lightbox-close:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
         .screenshot-card:hover {
             border-color: var(--accent);
             transform: translateY(-4px);
@@ -482,6 +488,11 @@
             position: absolute;
             top: 20px;
             right: 30px;
+            padding: 0 0.5rem;
+            border: 0;
+            background: none;
+            font-family: inherit;
+            line-height: 1;
             font-size: 2.5rem;
             color: white;
             cursor: pointer;
@@ -801,19 +812,12 @@
             }
         }
     </style>
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "vw0gq0uxvj");
-    </script>
 </head>
 <body>
     <nav>
         <a href="#" class="logo">
-            <img src="images/tray_icon.png" alt="Vapor" class="logo-icon">
-            <img src="images/Vapor_splash_transparent.png" alt="Vapor" class="logo-text">
+            <img src="images/icon-96.webp" alt="" class="logo-icon" width="32" height="32">
+            <img src="images/vapor-splash-960.webp" alt="Vapor" class="logo-text" width="960" height="196">
         </a>
         <ul class="nav-links">
             <li><a href="#features">Features</a></li>
@@ -827,7 +831,7 @@
 
     <section class="hero">
         <div class="hero-content">
-            <img src="images/Vapor_splash_transparent.png" alt="Vapor - PC Gaming Optimizer for Steam" class="hero-logo">
+            <img src="images/vapor-splash-960.webp" alt="Vapor - PC Gaming Optimizer for Steam" class="hero-logo" width="960" height="196" fetchpriority="high">
             <h1 class="sr-only">Vapor - Your Personal Gaming Assistant</h1>
             <h2 class="hero-tagline">Your Personal Gaming Assistant</h2>
             <p>Ever wish you could just launch a game and have everything else get out of the way? Vapor is a lightweight Windows utility that watches for Steam game launches and applies your preferred settings automatically, so you can jump straight into the action.</p>
@@ -855,12 +859,12 @@
                 <h3>Close Distractions</h3>
                 <p>Automatically close messaging apps when you start playing. They reopen when you're done.</p>
                 <div class="feature-apps">
-                    <img src="images/discord_icon.png" alt="Discord" title="Discord" loading="lazy">
-                    <img src="images/slack_icon.png" alt="Slack" title="Slack" loading="lazy">
-                    <img src="images/whatsapp_icon.png" alt="WhatsApp" title="WhatsApp" loading="lazy">
-                    <img src="images/teams_icon.png" alt="Teams" title="Teams" loading="lazy">
-                    <img src="images/telegram_icon.png" alt="Telegram" title="Telegram" loading="lazy">
-                    <img src="images/signal_icon.png" alt="Signal" title="Signal" loading="lazy">
+                    <img src="images/discord_icon.png" alt="Discord" title="Discord" width="48" height="48" loading="lazy">
+                    <img src="images/slack_icon.png" alt="Slack" title="Slack" width="48" height="48" loading="lazy">
+                    <img src="images/whatsapp_icon.png" alt="WhatsApp" title="WhatsApp" width="48" height="48" loading="lazy">
+                    <img src="images/teams_icon.png" alt="Teams" title="Teams" width="48" height="48" loading="lazy">
+                    <img src="images/telegram_icon.png" alt="Telegram" title="Telegram" width="48" height="48" loading="lazy">
+                    <img src="images/signal_icon.png" alt="Signal" title="Signal" width="48" height="48" loading="lazy">
                 </div>
             </div>
             <div class="feature-card">
@@ -868,11 +872,11 @@
                 <h3>Free Up Resources</h3>
                 <p>Close resource-heavy apps to give your game more RAM and CPU headroom.</p>
                 <div class="feature-apps">
-                    <img src="images/chrome_icon.png" alt="Chrome" title="Chrome" loading="lazy">
-                    <img src="images/firefox_icon.png" alt="Firefox" title="Firefox" loading="lazy">
-                    <img src="images/spotify_icon.png" alt="Spotify" title="Spotify" loading="lazy">
-                    <img src="images/wallpaperengine_icon.png" alt="Wallpaper Engine" title="Wallpaper Engine" loading="lazy">
-                    <img src="images/onedrive_icon.png" alt="OneDrive" title="OneDrive" loading="lazy">
+                    <img src="images/chrome_icon.png" alt="Chrome" title="Chrome" width="48" height="48" loading="lazy">
+                    <img src="images/firefox_icon.png" alt="Firefox" title="Firefox" width="48" height="48" loading="lazy">
+                    <img src="images/spotify_icon.png" alt="Spotify" title="Spotify" width="48" height="48" loading="lazy">
+                    <img src="images/wallpaperengine_icon.png" alt="Wallpaper Engine" title="Wallpaper Engine" width="48" height="48" loading="lazy">
+                    <img src="images/onedrive_icon.png" alt="OneDrive" title="OneDrive" width="48" height="48" loading="lazy">
                 </div>
             </div>
             <div class="feature-card">
@@ -934,20 +938,20 @@
             <p>Clean, intuitive interface designed to stay out of your way.</p>
         </div>
         <div class="screenshots-grid">
-            <div class="screenshot-card" onclick="openLightbox('images/screenshot_notifications.png')">
-                <img src="images/screenshot_notifications.png" alt="Notification Settings" loading="lazy">
+            <div class="screenshot-card" role="button" tabindex="0" aria-label="Enlarge: Notification Settings" onclick="openLightbox('images/screenshot-notifications.webp', 'Notification Settings')">
+                <img src="images/screenshot-notifications.webp" alt="Notification Settings" width="702" height="1032" loading="lazy">
                 <div class="caption">Notification App Management</div>
             </div>
-            <div class="screenshot-card" onclick="openLightbox('images/screenshot_resources.png')">
-                <img src="images/screenshot_resources.png" alt="Resource Settings" loading="lazy">
+            <div class="screenshot-card" role="button" tabindex="0" aria-label="Enlarge: Resource Settings" onclick="openLightbox('images/screenshot-resources.webp', 'Resource Settings')">
+                <img src="images/screenshot-resources.webp" alt="Resource Settings" width="702" height="1032" loading="lazy">
                 <div class="caption">Resource App Management</div>
             </div>
-            <div class="screenshot-card" onclick="openLightbox('images/screenshot_thermal.png')">
-                <img src="images/screenshot_thermal.png" alt="Thermal Settings" loading="lazy">
+            <div class="screenshot-card" role="button" tabindex="0" aria-label="Enlarge: Thermal Settings" onclick="openLightbox('images/screenshot-thermal.webp', 'Thermal Settings')">
+                <img src="images/screenshot-thermal.webp" alt="Thermal Settings" width="702" height="1032" loading="lazy">
                 <div class="caption">Temperature Monitoring</div>
             </div>
-            <div class="screenshot-card" onclick="openLightbox('images/screenshot_preferences.png')">
-                <img src="images/screenshot_preferences.png" alt="Preferences Settings" loading="lazy">
+            <div class="screenshot-card" role="button" tabindex="0" aria-label="Enlarge: Preferences Settings" onclick="openLightbox('images/screenshot-preferences.webp', 'Preferences Settings')">
+                <img src="images/screenshot-preferences.webp" alt="Preferences Settings" width="702" height="1032" loading="lazy">
                 <div class="caption">Preferences & Audio Settings</div>
             </div>
         </div>
@@ -955,8 +959,8 @@
         <div class="featured-screenshot">
             <h3>Game Session Summary</h3>
             <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 1.5rem;">When you're done gaming, Vapor shows you a quick recap: total playtime, peak CPU and GPU temperatures, game title, and more, all at a glance.</p>
-            <div class="screenshot-card" onclick="openLightbox('images/screenshot_game_details.png')">
-                <img src="images/screenshot_game_details.png" alt="Game Session Details" loading="lazy">
+            <div class="screenshot-card" role="button" tabindex="0" aria-label="Enlarge: Game Session Details" onclick="openLightbox('images/screenshot-game-details.webp', 'Game Session Details')">
+                <img src="images/screenshot-game-details.webp" alt="Game Session Details" width="702" height="982" loading="lazy">
                 <div class="caption">Detailed stats after every gaming session</div>
             </div>
         </div>
@@ -1005,7 +1009,7 @@
     </section>
 
     <section class="morton-callout">
-        <a href="https://mortonapps.com"><img src="images/mortonapps_logo_transparent.png" alt="Morton Apps" class="morton-logo" loading="lazy"></a>
+        <a href="https://mortonapps.com"><img src="images/mortonapps-logo-192.webp" alt="MortonApps" class="morton-logo" width="192" height="192" loading="lazy"></a>
         <p>Vapor is a <strong><a href="https://mortonapps.com">MortonApps</a></strong> project</p>
         <a href="https://mortonapps.com" class="morton-link">Explore more apps <span class="arrow">&rarr;</span></a>
         <p class="morton-sibling">Also from MortonApps: <a href="https://vyber.mortonapps.com/">Vyber</a>, a free Discord soundboard</p>
@@ -1022,23 +1026,41 @@
     </footer>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
         <img id="lightbox-img" src="" alt="Screenshot">
     </div>
 
     <style>@keyframes dl-toast-in{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}</style>
     <script>
-        function openLightbox(src) {
-            document.getElementById('lightbox-img').src = src;
+        var lightboxOpener = null;
+        function openLightbox(src, alt) {
+            lightboxOpener = document.activeElement;
+            var img = document.getElementById('lightbox-img');
+            img.src = src;
+            img.alt = alt || 'Screenshot';
             document.getElementById('lightbox').classList.add('active');
             document.body.style.overflow = 'hidden';
+            document.querySelector('.lightbox-close').focus();
         }
 
         function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
+            var box = document.getElementById('lightbox');
+            if (!box.classList.contains('active')) return;
+            box.classList.remove('active');
             document.body.style.overflow = '';
+            if (lightboxOpener) lightboxOpener.focus();
         }
+
+        // Screenshots open from the keyboard too; Tab stays on the Close button while one is open.
+        document.querySelectorAll('.screenshot-card').forEach(function(card) {
+            card.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
+        });
+        document.getElementById('lightbox').addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') { e.preventDefault(); document.querySelector('.lightbox-close').focus(); }
+        });
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
