@@ -299,21 +299,22 @@
                         <li>Operating system type (e.g., "Windows 10")</li>
                         <li>A randomly generated installation ID (not linked to any personal information)</li>
                     </ul>
-                    <p>The statistics do not include your name, your Steam account, or the names of your games. To turn this off, open the Preferences tab in Vapor's settings and press these arrow keys: Up, Up, Down, Down, Left, Right, Left, Right. A switch named "Send Anonymous Usage Statistics" will appear. Turn it off and save your settings.</p>
+                    <p>The statistics do not include your name, your Steam account, or the names of your games. To turn this off, open the Preferences tab in Vapor's settings, turn off "Send Usage Statistics" and save. In version 1.0.0 the switch is hidden: on that tab, first press the arrow keys Up, Up, Down, Down, Left, Right, Left, Right.</p>
                 </div>
 
                 <div class="policy-block">
                     <h3>Bug Reports</h3>
-                    <p>Bug reports are only submitted when you click "Submit Bug Report" in the Help tab. They are posted to GitHub Issues, where anyone can read them. Vapor does not show a preview before posting. Along with your title and description, a report includes the following unless you uncheck it:</p>
+                    <p>Bug reports are only sent when you choose to post one from the Help tab. They are posted to GitHub Issues, where anyone can read them. Vapor shows you the exact report first, and you can change it or cancel. Along with your title and description, a report includes the following unless you uncheck it:</p>
                     <ul>
                         <li><strong>System information:</strong> Windows version, Vapor version, Python version, system architecture, whether Vapor is running as administrator, whether the PawnIO driver is installed, processor, graphics card, and amount of memory</li>
                     </ul>
-                    <p>Vapor also offers to include recent logs. If that box is checked, the logs are sent to our server, which removes them before the report is posted and does not keep them. Uncheck "Include recent logs" if you don't want to send them at all.</p>
+                    <p>Recent logs are left out unless you check "Include recent logs". They can show the games you played and when, the apps Vapor closed or reopened, and file paths. Vapor removes your Windows username, your PC's name, and email addresses from them. Check the preview for anything else you don't want to share.</p>
+                    <p>Version 1.0.0 does not show a preview, and its "Include recent logs" box is checked at first. Logs from that version are sent to our server, which removes them before the report is posted and does not keep them.</p>
                 </div>
 
                 <div class="policy-block">
                     <h3>Game Lookups and Updates</h3>
-                    <p>When a Steam game starts, Vapor sends that game's store number (not your Steam account) to Steam's store service, and to SteamSpy, to get its name, picture and details. Those services also receive your IP address, as any website does. We do not keep the names of the games you play.</p>
+                    <p>When a Steam game starts, Vapor sends that game's store number (not your Steam account) to Steam's store service, and to SteamSpy, to get its name, picture and details. Those services also receive your IP address, as any website does. Vapor does not send us the names of the games you play, unless you include logs in a bug report.</p>
                     <p>When Vapor checks for updates, sends statistics, or sends a bug report, our server receives your IP address. To limit repeated requests, it keeps your IP address for up to an hour after your most recent website download, statistics, or bug report. Our hosting provider, Cloudflare, may also keep it in request logs for up to 7 days. Your IP address is not stored with the statistics or added to the report.</p>
                     <p>If you choose to install the PawnIO driver for CPU temperatures, Vapor uses Windows Package Manager to download it, and the services that provide the download receive your IP address.</p>
                 </div>
