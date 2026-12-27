@@ -307,14 +307,13 @@
                     <p>Bug reports are only submitted when you click "Submit Bug Report" in the Help tab. They are posted to GitHub Issues, where anyone can read them. Vapor does not show a preview before posting. Along with your title and description, a report includes the following unless you uncheck it:</p>
                     <ul>
                         <li><strong>System information:</strong> Windows version, Vapor version, Python version, system architecture, whether Vapor is running as administrator, whether the PawnIO driver is installed, processor, graphics card, and amount of memory</li>
-                        <li><strong>Recent logs:</strong> the last 250 lines of Vapor's log. These can include the names of games you played and when, the names of apps Vapor closed or reopened, the names of other apps that were using sound, the titles of any windows that opened shortly after a game ended (such as a web page, email, or document), and file paths</li>
                     </ul>
-                    <p>Vapor tries to remove your Windows username from the logs, but it can miss some. Uncheck "Include recent logs" if you don't want to share this information.</p>
+                    <p>Vapor also offers to include recent logs. If that box is checked, the logs are sent to our server, which removes them before the report is posted and does not keep them. Uncheck "Include recent logs" if you don't want to send them at all.</p>
                 </div>
 
                 <div class="policy-block">
                     <h3>Game Lookups and Updates</h3>
-                    <p>When a Steam game starts, Vapor sends that game's store number (not your Steam account) to Steam's store service, and to SteamSpy, to get its name, picture and details. Those services also receive your IP address, as any website does. Vapor does not send us the names of the games you play, unless you include logs in a bug report.</p>
+                    <p>When a Steam game starts, Vapor sends that game's store number (not your Steam account) to Steam's store service, and to SteamSpy, to get its name, picture and details. Those services also receive your IP address, as any website does. We do not keep the names of the games you play.</p>
                     <p>When Vapor checks for updates, sends statistics, or sends a bug report, our server receives your IP address. To limit repeated requests, it keeps your IP address for up to an hour after your most recent website download, statistics, or bug report. Our hosting provider, Cloudflare, may also keep it in request logs for up to 7 days. Your IP address is not stored with the statistics or added to the report.</p>
                     <p>If you choose to install the PawnIO driver for CPU temperatures, Vapor uses Windows Package Manager to download it, and the services that provide the download receive your IP address.</p>
                 </div>
