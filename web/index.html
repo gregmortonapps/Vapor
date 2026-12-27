@@ -72,7 +72,7 @@
             {
                 "@type": "Question",
                 "name": "What does Vapor do when I launch a Steam game?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Vapor automatically closes distracting apps (Discord, Chrome, Slack, etc.), adjusts your audio levels, switches your power plan to High Performance, and monitors CPU/GPU temperatures. When you quit the game, everything is restored." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Vapor closes the apps you pick, such as Discord, Chrome or Slack. It can also adjust your audio levels, switch your power plan to High Performance, and monitor CPU and GPU temperatures. Chat apps reopen when you quit the game; turn on relaunch for the rest." }
             },
             {
                 "@type": "Question",
@@ -190,6 +190,25 @@
 
         .nav-links a:hover {
             color: var(--accent-hover);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 12px 10px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .nav-toggle span {
+            display: block;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
         }
 
         /* Hero Section */
@@ -658,6 +677,12 @@
             position: relative;
         }
 
+        .download .download-note {
+            max-width: 520px;
+            margin: 1.5rem auto 0;
+            font-size: 0.9rem;
+        }
+
         .download-info span {
             color: var(--text-secondary);
             font-size: 0.9rem;
@@ -777,8 +802,35 @@
                 padding: 1rem;
             }
 
+            .nav-toggle {
+                display: flex;
+            }
+
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                padding: 0.5rem 1rem 1rem;
+                background: #0a0a0a;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.75rem 0;
+                font-size: 1rem;
+            }
+
+            section[id] {
+                scroll-margin-top: 76px;
             }
 
             .hero {
@@ -825,7 +877,8 @@
             <img src="images/icon-96.webp" alt="" class="logo-icon" width="32" height="32">
             <img src="images/vapor-splash-960.webp" alt="Vapor" class="logo-text" width="960" height="196">
         </a>
-        <ul class="nav-links">
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#features">Features</a></li>
             <li><a href="#how-it-works">How it Works</a></li>
             <li><a href="#screenshots">Screenshots</a></li>
@@ -980,7 +1033,7 @@
         <div class="faq-list">
             <details class="faq-item">
                 <summary>What does Vapor do when I launch a Steam game?</summary>
-                <p>Vapor automatically closes distracting apps (Discord, Chrome, Slack, etc.), adjusts your audio levels, switches your power plan to High Performance, and monitors CPU/GPU temperatures. When you quit the game, everything is restored.</p>
+                <p>Vapor closes the apps you pick, such as Discord, Chrome or Slack. It can also adjust your audio levels, switch your power plan to High Performance, and monitor CPU and GPU temperatures. Chat apps reopen when you quit the game; turn on relaunch for the rest.</p>
             </details>
             <details class="faq-item">
                 <summary>Is Vapor a free alternative to Razer Cortex?</summary>
@@ -1013,6 +1066,7 @@
             <span>~30 MB</span>
             <span>No installation required</span>
         </div>
+        <p class="download-note">Good to know: CPU temperatures are optional. They need a free driver, which Vapor offers to install, and permission to run as administrator.</p>
     </section>
 
     <section class="morton-callout">
@@ -1043,6 +1097,20 @@
 
     <style>@keyframes dl-toast-in{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}</style>
     <script>
+        // Phone menu
+        (function () {
+            var toggle = document.querySelector('.nav-toggle'), links = document.getElementById('nav-links');
+            function set(open) {
+                links.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+            }
+            toggle.addEventListener('click', function () { set(!links.classList.contains('open')); });
+            links.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && links.classList.contains('open')) { set(false); toggle.focus(); }
+            });
+        })();
+
         var lightboxOpener = null;
         function openLightbox(src, alt) {
             lightboxOpener = document.activeElement;
