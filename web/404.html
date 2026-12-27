@@ -32,14 +32,17 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 2rem;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
         }
+        /* The message fills the screen and the footer sits at the bottom, full width. */
         main {
+            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
         }
         body::before {
             content: '';
@@ -123,6 +126,7 @@
             color: var(--accent-hover);
         }
         .copyright {
+            margin: 0 auto;
             color: var(--text-secondary);
             font-size: 0.85rem;
         }
